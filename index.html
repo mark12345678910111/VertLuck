@@ -49,7 +49,8 @@ function notify(msg){$('toast').textContent=msg;$('toast').classList.add('show')
 function updateCount(){const n=people.length;$('count').textContent=n+' '+(n===1?'участник':n<5?'участника':'участников');$('countBadge').textContent=n+' '+(n===1?'участник':n<5?'участника':'участников');$('tabCount').textContent='('+n+')'}
 function showTab(which){const draw=which==='draw';$('drawPage').classList.toggle('hidden',!draw);$('peoplePage').classList.toggle('hidden',draw);$('tabDraw').classList.toggle('active',draw);$('tabPeople').classList.toggle('active',!draw)}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('tabDraw').onclick=()=>showTab('draw');$('tabPeople').onclick=()=>showTab('people');\n$('soundToggle').onclick=()=>{soundOn=!soundOn;$('soundToggle').textContent=soundOn?'♫ Звук: вкл.':'♫ Звук: выкл.';$('soundToggle').setAttribute('aria-pressed',String(soundOn));if(soundOn)playTick(0)};
+$('tabDraw').onclick=()=>showTab('draw');$('tabPeople').onclick=()=>showTab('people');
+$('soundToggle').onclick=()=>{soundOn=!soundOn;$('soundToggle').textContent=soundOn?'♫ Звук: вкл.':'♫ Звук: выкл.';$('soundToggle').setAttribute('aria-pressed',String(soundOn));if(soundOn)playTick(0)};
 $('load').onclick=()=>{people=parse($('participants').value);$('participants').value=people.join('\n');updateCount();localStorage.setItem('vertluck-people',JSON.stringify(people));notify('Сохранено участников: '+people.length);showTab('draw')};
 $('clear').onclick=()=>{$('participants').value='';people=[];used.clear();localStorage.removeItem('vertluck-people');updateCount();notify('Список очищен')};
 $('fileBtn').onclick=()=>$('file').click();
