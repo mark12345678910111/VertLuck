@@ -35,7 +35,7 @@ textarea{width:100%;min-height:220px;resize:vertical;background:#0c0a14;border:1
 <section class="panel hidden" id="peoplePage">
 <div class="panel-head"><h2>Список участников</h2><span class="count" id="count">0 участников</span></div>
 <textarea id="participants" placeholder="@username1&#10;@username2&#10;Или вставь список участников — каждый с новой строки"></textarea>
-<div class="hint">Вставь username или имена — по одному на строку. Повторы автоматически удаляются.</div>
+<div class="hint">Каждая новая строка — отдельный участник. Вставляй по одному username или имени на строку. Повторы автоматически удаляются.</div>
 <div class="actions"><button class="btn primary" id="load">Сохранить список</button><button class="btn" id="fileBtn">Импорт .txt / .csv</button><button class="btn ghost" id="clear">Очистить</button><input type="file" id="file" accept=".txt,.csv" hidden></div>
 <div class="hint" style="margin-top:16px">Список сохраняется в этом браузере, пока ты не очистишь его.</div>
 </section>
@@ -48,7 +48,7 @@ let people=[],used=new Set(),lastWinners=[],spinTimer=null,audioCtx=null,soundOn
 function playTick(progress=0){if(!soundOn)return;try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;if(!audioCtx)audioCtx=new Ctx();if(audioCtx.state==='suspended')audioCtx.resume();const now=audioCtx.currentTime;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='triangle';osc.frequency.setValueAtTime(820- progress*310,now);osc.frequency.exponentialRampToValueAtTime(360-progress*90,now+0.045);gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(0.055*soundVolume,now+0.006);gain.gain.exponentialRampToValueAtTime(0.0001,now+0.065);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+0.07)}catch(e){}}
 function playWin(){if(!soundOn||!audioCtx)return;[660,880,1100].forEach((hz,i)=>{const now=audioCtx.currentTime+i*.11,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.07*soundVolume,now+.02);g.gain.exponentialRampToValueAtTime(.0001,now+.28);o.connect(g);g.connect(audioCtx.destination);o.start(now);o.stop(now+.3)})}
 const normalize=s=>s.trim().replace(/^https?:\/\/(t\.me|telegram\.me)\//i,'@').replace(/^@+/,'@').replace(/[;,]+$/,'').trim();
-function parse(text){const seen=new Set(),out=[];text.split(/[\n\r,;]+/).map(normalize).filter(Boolean).forEach(v=>{const key=v.toLowerCase();if(!seen.has(key)){seen.add(key);out.push(v)}});return out}
+function parse(text){const seen=new Set(),out=[];text.split(/\r?\n/).map(normalize).filter(Boolean).forEach(v=>{const key=v.toLowerCase();if(!seen.has(key)){seen.add(key);out.push(v)}});return out}
 function notify(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
 function updateCount(){const n=people.length;$('count').textContent=n+' '+(n===1?'участник':n<5?'участника':'участников');$('countBadge').textContent=n+' '+(n===1?'участник':n<5?'участника':'участников');$('tabCount').textContent='('+n+')'}
 function showTab(which){const draw=which==='draw';$('drawPage').classList.toggle('hidden',!draw);$('peoplePage').classList.toggle('hidden',draw);$('tabDraw').classList.toggle('active',draw);$('tabPeople').classList.toggle('active',!draw)}
